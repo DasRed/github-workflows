@@ -1,0 +1,19 @@
+name: Prepare Standalone
+description: Complete the standalone output of Next.js with the files it does not copy itself, so it runs on its own with node server.js
+
+inputs:
+  directory:
+    description: Folder of the standalone output, the root every path is copied into
+    required:    false
+    default:     .next/standalone
+
+  paths:
+    description: Paths relative to the repository, separated by newline or comma, copied to the same path inside directory; missing ones are skipped with a warning
+    required:    false
+    default:     |
+                 .next/static
+                 public
+
+runs:
+  using: node24
+  main:  prepare-standalone.mjs

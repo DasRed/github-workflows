@@ -45,6 +45,26 @@ on:
         default:     develop
         required:    false
 
+      standalone:
+        description: Complete the standalone output of Next.js after the build, see the action prepare-standalone
+        type:        boolean
+        default:     false
+        required:    false
+
+      standalone-directory:
+        description: Folder of the standalone output, the root every path of standalone-paths is copied into
+        type:        string
+        default:     .next/standalone
+        required:    false
+
+      standalone-paths:
+        description: Paths relative to the repository, separated by newline or comma, copied to the same path inside standalone-directory
+        type:        string
+        default:     |
+                     .next/static
+                     public
+        required:    false
+
     secrets:
       dockhand-host:
         required: true
@@ -112,6 +132,13 @@ jobs:
 
       - name: Build
         run:  npm run build --if-present
+
+      - name: Prepare Standalone
+        if:   inputs.standalone
+        uses: DasRed/github-workflows/.github/actions/prepare-standalone@v2
+        with:
+          directory: ${{ inputs.standalone-directory }}
+          paths:     ${{ inputs.standalone-paths }}
 
       - name:  Detect semantic-release
         id:    semantic-release

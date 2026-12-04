@@ -25,6 +25,7 @@ und auf marco-starker.de bringen.
 | [Docs Check](docs-check.md)                            | Action                      | `docs/` gegen den Doku-Vertrag prüfen                      |
 | [Website Release](website-release.md)                  | Action                      | Release der Webseite auslösen, damit neue Doku erscheint   |
 | [Semantic Release](semantic-release.md)                | Action                      | Release per semantic-release ohne Setup im Projekt         |
+| [Prepare Standalone](prepare-standalone.md)            | Action                      | Standalone-Ausgabe von Next.js vervollständigen            |
 
 Daneben liegt `.github/workflows/_release.yml`. Er released dieses Repository selbst, mit der Action
 [Semantic Release](semantic-release.md) aus dem eigenen Stand statt `@v2`, und ist nicht zum Aufrufen

@@ -25,6 +25,7 @@ bring them onto marco-starker.de.
 | [Docs Check](docs-check.md)                            | action            | Check `docs/` against the docs contract                      |
 | [Website Release](website-release.md)                  | action            | Trigger a website release so new docs show up                |
 | [Semantic Release](semantic-release.md)                | action            | Release via semantic-release without setup in the project    |
+| [Prepare Standalone](prepare-standalone.md)            | action            | Complete the standalone output of Next.js                    |
 
 Next to them lives `.github/workflows/_release.yml`. It releases this repository itself, with the
 [Semantic Release](semantic-release.md) action from its own checkout instead of `@v2`, and is not meant to be

@@ -23,6 +23,7 @@ Documentation: https://www.marco-starker.de/en/projects/github-workflows/docs
 | `.github/actions/docs-check`           | Action            | Check a `docs/` folder against the docs contract                    |
 | `.github/actions/website-release`      | Action            | Release the website so it picks up the changed docs                 |
 | `.github/actions/semantic-release`     | Action            | Release via semantic-release without any setup in the project       |
+| `.github/actions/prepare-standalone`   | Action            | Complete the Next.js standalone output so it runs on its own        |
 | `.github/workflows/_release.yml`       | Internal workflow | Releases this repository itself                                     |
 | `.github/workflows/_docs.yml`          | Internal workflow | Checks and publishes the docs of this repository                    |
 

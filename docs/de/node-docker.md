@@ -14,6 +14,8 @@ komplette Ablauf für ein Node.js-Projekt, das als Docker-Container läuft. Er b
 1. **publish**
     - Checkt das Repository mit voller Historie aus und richtet Node.js mit npm-Cache ein.
     - Führt `npm ci`, `npm run test --if-present` und `npm run build --if-present` aus.
+    - Mit `standalone: true`: ergänzt die Standalone-Ausgabe von Next.js, siehe
+      [Next.js standalone](#nextjs-standalone).
     - Auf `main` oder `master`: Release per [Semantic Release](semantic-release.md). Hat das Projekt ein eigenes
       npm-Script `semantic-release`, läuft stattdessen dieses.
     - Zeigt der aktuelle Commit auf den Tag `v<version>` aus der `package.json`, entstand in diesem Lauf also ein
@@ -66,16 +68,19 @@ jobs:
 
 ## Inputs
 
-| Name               | Typ     | Pflicht | Standard       | Beschreibung                                                                                   |
-|--------------------|---------|---------|----------------|------------------------------------------------------------------------------------------------|
-| `environment`      | string  | ja      |                | Name der Dockhand-Umgebung für das Deployment                                                  |
-| `container-name`   | string  | nein    | Name des Repos | Name des Containers, der aktualisiert wird                                                     |
-| `node-version`     | string  | nein    | `26`           | Node.js-Version für Installation, Test und Build                                               |
-| `deploy`           | boolean | nein    | `true`         | `false` veröffentlicht nur das Image                                                           |
-| `notify`           | boolean | nein    | `true`         | `false` schaltet die Meldung an Home Assistant ab, wenn ein aufrufender Workflow selbst meldet |
-| `changelog`        | boolean | nein    | `true`         | `CHANGELOG.md` im Repository pflegen                                                           |
-| `release-docs`     | boolean | nein    | `false`        | `docs:`-Commits lösen ein Patch-Release aus                                                    |
-| `backmerge-branch` | string  | nein    | `develop`      | Branch für den Backmerge, leer schaltet ab                                                     |
+| Name                   | Typ     | Pflicht | Standard                 | Beschreibung                                                                                   |
+|------------------------|---------|---------|--------------------------|------------------------------------------------------------------------------------------------|
+| `environment`          | string  | ja      |                          | Name der Dockhand-Umgebung für das Deployment                                                  |
+| `container-name`       | string  | nein    | Name des Repos           | Name des Containers, der aktualisiert wird                                                     |
+| `node-version`         | string  | nein    | `26`                     | Node.js-Version für Installation, Test und Build                                               |
+| `deploy`               | boolean | nein    | `true`                   | `false` veröffentlicht nur das Image                                                           |
+| `notify`               | boolean | nein    | `true`                   | `false` schaltet die Meldung an Home Assistant ab, wenn ein aufrufender Workflow selbst meldet |
+| `changelog`            | boolean | nein    | `true`                   | `CHANGELOG.md` im Repository pflegen                                                           |
+| `release-docs`         | boolean | nein    | `false`                  | `docs:`-Commits lösen ein Patch-Release aus                                                    |
+| `backmerge-branch`     | string  | nein    | `develop`                | Branch für den Backmerge, leer schaltet ab                                                     |
+| `standalone`           | boolean | nein    | `false`                  | `true` ergänzt nach dem Build die Standalone-Ausgabe von Next.js                               |
+| `standalone-directory` | string  | nein    | `.next/standalone`       | Ordner der Standalone-Ausgabe, Ziel aller Pfade aus `standalone-paths`                         |
+| `standalone-paths`     | string  | nein    | `.next/static`, `public` | Pfade relativ zum Repository, je Zeile oder durch Komma getrennt                               |
 
 `changelog`, `release-docs` und `backmerge-branch` gelten nur für das eingebaute semantic-release, siehe
 [Semantic Release](semantic-release.md).
@@ -113,6 +118,26 @@ der `package.json` die Abhängigkeiten `semantic-release`, `@semantic-release/*`
 | `@semantic-release/exec` für die `server.json` | nichts, passiert automatisch         |
 | kein `@semantic-release/changelog`             | `changelog: false`                   |
 | Backmerge nach `develop`                       | nichts, passiert automatisch         |
+
+## Next.js standalone
+
+Mit `output: 'standalone'` legt `next build` einen Server samt der nötigen `node_modules` in `.next/standalone` ab,
+aber ohne `.next/static` und `public`. Mit `standalone: true` kopiert der Workflow sie direkt nach dem Build mit der
+Action [Prepare Standalone](prepare-standalone.md) hinein. Danach läuft der Ordner allein mit `node server.js`, und
+das `Dockerfile` muss nur noch ihn kopieren. Ein bisheriges `postbuild`-Script mit derselben Aufgabe kann raus.
+
+```yaml
+    with:
+      environment:      production
+      standalone:       true
+      standalone-paths: |
+                        .next/static
+                        public
+                        content
+                        assets
+```
+
+Gibst du `standalone-paths` an, ersetzt das die Standardliste. Nimm `.next/static` und `public` dann mit auf.
 
 ## Gut zu wissen
 
