@@ -139,6 +139,18 @@ the action [Prepare Standalone](prepare-standalone.md). The folder then runs on 
 
 Setting `standalone-paths` replaces the default list. Include `.next/static` and `public` then.
 
+## Packages from GitHub Packages
+
+The install takes the packages of the owner scope (e.g. `@dasred/…`) from GitHub Packages and every other package from
+npmjs.com. `actions/setup-node` writes the scope and the `GITHUB_TOKEN` into its own `.npmrc`, the project needs no
+`.npmrc` and no secret for it.
+
+- The `GITHUB_TOKEN` of another repository may only read a package that grants it access: in the package settings
+  under **Manage Actions access** add the using repository with the role **Read**.
+- A package of the scope that exists only on npmjs.com cannot be installed this way. Publish it to GitHub Packages as
+  well (`publish-github: true` in [Node.js npm CI/CD](node-npm.md)) or reference it with `github:owner/repo`.
+- The token is in `NODE_AUTH_TOKEN` for every step of the job, tests and build included.
+
 ## Good to know
 
 - **No release, no image.** Commits without `feat:`, `fix:` or `perf:` create no release, hence no image and no

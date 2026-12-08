@@ -139,6 +139,18 @@ jobs:
 | `version`  | Version des Releases aus der `package.json`, leer ohne Release |
 | `package`  | Name des Pakets aus der `package.json`                         |
 
+## Pakete aus GitHub Packages
+
+Die Installation holt die Pakete im Scope des Owners (z. B. `@dasred/…`) aus GitHub Packages und alle anderen von
+npmjs.com. `actions/setup-node` schreibt Scope und `GITHUB_TOKEN` in eine eigene `.npmrc`, das Projekt braucht dafür
+weder `.npmrc` noch Secret.
+
+- Der `GITHUB_TOKEN` eines anderen Repositorys darf ein Paket nur lesen, wenn das Paket es erlaubt: in den
+  Paket-Einstellungen unter **Manage Actions access** das nutzende Repository mit der Rolle **Read** hinzufügen.
+- Ein Paket des Scopes, das nur auf npmjs.com liegt, lässt sich so nicht installieren. Veröffentliche es zusätzlich in
+  GitHub Packages (`publish-github: true`) oder binde es mit `github:owner/repo` ein.
+- Das Token steht in jedem Schritt des Jobs in `NODE_AUTH_TOKEN`, auch in Test und Build.
+
 ## Gut zu wissen
 
 - **Kein Release, kein Publish.** Commits ohne `feat:`, `fix:` oder `perf:` erzeugen kein Release, also wird auch

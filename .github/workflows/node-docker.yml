@@ -105,6 +105,10 @@ jobs:
       released: ${{ steps.metadata.outputs.released }}
       version:  ${{ steps.metadata.outputs.version }}
 
+    # read by the .npmrc of setup-node, also in the steps after the install that run npm
+    env:
+      NODE_AUTH_TOKEN: ${{ github.token }}
+
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -123,6 +127,8 @@ jobs:
         with:
           node-version: ${{ inputs.node-version }}
           cache:        npm
+          # packages of the owner scope (e.g. @dasred) come from GitHub Packages, every other package from npmjs.com
+          registry-url: https://npm.pkg.github.com
 
       - name: Install
         run:  npm ci

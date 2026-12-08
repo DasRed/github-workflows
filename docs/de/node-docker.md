@@ -139,6 +139,18 @@ das `Dockerfile` muss nur noch ihn kopieren. Ein bisheriges `postbuild`-Script m
 
 Gibst du `standalone-paths` an, ersetzt das die Standardliste. Nimm `.next/static` und `public` dann mit auf.
 
+## Pakete aus GitHub Packages
+
+Die Installation holt die Pakete im Scope des Owners (z. B. `@dasred/…`) aus GitHub Packages und alle anderen von
+npmjs.com. `actions/setup-node` schreibt Scope und `GITHUB_TOKEN` in eine eigene `.npmrc`, das Projekt braucht dafür
+weder `.npmrc` noch Secret.
+
+- Der `GITHUB_TOKEN` eines anderen Repositorys darf ein Paket nur lesen, wenn das Paket es erlaubt: in den
+  Paket-Einstellungen unter **Manage Actions access** das nutzende Repository mit der Rolle **Read** hinzufügen.
+- Ein Paket des Scopes, das nur auf npmjs.com liegt, lässt sich so nicht installieren. Veröffentliche es zusätzlich in
+  GitHub Packages (`publish-github: true` in [Node.js npm CI/CD](node-npm.md)) oder binde es mit `github:owner/repo` ein.
+- Das Token steht in jedem Schritt des Jobs in `NODE_AUTH_TOKEN`, auch in Test und Build.
+
 ## Gut zu wissen
 
 - **Kein Release, kein Image.** Commits ohne `feat:`, `fix:` oder `perf:` erzeugen kein Release, also auch kein Image und kein
