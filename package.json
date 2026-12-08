@@ -1,6 +1,6 @@
 {
     "name": "@dasred/github-workflows",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "type": "module",
     "author": "Marco Starker",
     "private": true,
