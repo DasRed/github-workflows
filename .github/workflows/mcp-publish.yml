@@ -21,6 +21,12 @@ on:
         default:  true
         required: false
 
+      docker-cache:
+        description: Use the GitHub Actions cache for the Docker build, false builds the image from scratch
+        type:        boolean
+        default:     true
+        required:    false
+
       changelog:
         description: Maintain CHANGELOG.md in the repository (built-in semantic-release only)
         type:        boolean
@@ -95,6 +101,7 @@ jobs:
       container-name:   ${{ inputs.container-name }}
       node-version:     ${{ inputs.node-version }}
       deploy:           ${{ inputs.deploy }}
+      docker-cache:     ${{ inputs.docker-cache }}
       changelog:        ${{ inputs.changelog }}
       release-docs:     ${{ inputs.release-docs }}
       backmerge-branch: ${{ inputs.backmerge-branch }}

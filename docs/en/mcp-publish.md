@@ -99,6 +99,7 @@ jobs:
 | `container-name`    | string  | no       | repository name | Name of the container to update                         |
 | `node-version`      | string  | no       | `26`            | Node.js version for install, test and build             |
 | `deploy`            | boolean | no       | `true`          | `false` only publishes the image and the registry entry |
+| `docker-cache`      | boolean | no       | `true`          | `false` builds the image without the Docker cache       |
 | `changelog`         | boolean | no       | `true`          | Maintain `CHANGELOG.md` in the repository               |
 | `release-docs`      | boolean | no       | `false`         | `docs:` commits trigger a patch release                 |
 | `backmerge-branch`  | string  | no       | `develop`       | Branch for the backmerge, empty disables it             |

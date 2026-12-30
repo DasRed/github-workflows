@@ -100,6 +100,7 @@ jobs:
 | `container-name`    | string  | nein    | Name des Repos | Name des Containers, der aktualisiert wird            |
 | `node-version`      | string  | nein    | `26`           | Node.js-Version für Installation, Test und Build      |
 | `deploy`            | boolean | nein    | `true`         | `false` veröffentlicht nur Image und Registry-Eintrag |
+| `docker-cache`      | boolean | nein    | `true`         | `false` baut das Image ohne Docker-Cache              |
 | `changelog`         | boolean | nein    | `true`         | `CHANGELOG.md` im Repository pflegen                  |
 | `release-docs`      | boolean | nein    | `false`        | `docs:`-Commits lösen ein Patch-Release aus           |
 | `backmerge-branch`  | string  | nein    | `develop`      | Branch für den Backmerge, leer schaltet ab            |

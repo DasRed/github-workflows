@@ -74,6 +74,7 @@ jobs:
 | `container-name`       | string  | nein    | Name des Repos           | Name des Containers, der aktualisiert wird                                                     |
 | `node-version`         | string  | nein    | `26`                     | Node.js-Version für Installation, Test und Build                                               |
 | `deploy`               | boolean | nein    | `true`                   | `false` veröffentlicht nur das Image                                                           |
+| `docker-cache`         | boolean | nein    | `true`                   | `false` baut das Image ohne Docker-Cache                                                       |
 | `notify`               | boolean | nein    | `true`                   | `false` schaltet die Meldung an Home Assistant ab, wenn ein aufrufender Workflow selbst meldet |
 | `changelog`            | boolean | nein    | `true`                   | `CHANGELOG.md` im Repository pflegen                                                           |
 | `release-docs`         | boolean | nein    | `false`                  | `docs:`-Commits lösen ein Patch-Release aus                                                    |
@@ -159,3 +160,5 @@ weder `.npmrc` noch Secret.
   nicht abschalten.
 - **Runner:** Alle Jobs laufen auf `ubuntu-26.04`.
 - **Cache:** Der Docker-Build nutzt den GitHub-Actions-Cache (`type=gha`), das beschleunigt Folge-Builds deutlich.
+  Mit `docker-cache: false` liest und schreibt er ihn nicht und baut jedes Mal komplett neu. Ein vorhandener Cache
+  bleibt dabei liegen und gilt wieder, sobald du ihn einschaltest. Den npm-Cache betrifft das nicht.

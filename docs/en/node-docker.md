@@ -74,6 +74,7 @@ jobs:
 | `container-name`       | string  | no       | repository name          | Name of the container to update                                                          |
 | `node-version`         | string  | no       | `26`                     | Node.js version for install, test and build                                              |
 | `deploy`               | boolean | no       | `true`                   | `false` only publishes the image                                                         |
+| `docker-cache`         | boolean | no       | `true`                   | `false` builds the image without the Docker cache                                        |
 | `notify`               | boolean | no       | `true`                   | `false` turns off the Home Assistant notification when a calling workflow reports itself |
 | `changelog`            | boolean | no       | `true`                   | Maintain `CHANGELOG.md` in the repository                                                |
 | `release-docs`         | boolean | no       | `false`                  | `docs:` commits trigger a patch release                                                  |
@@ -159,3 +160,5 @@ npmjs.com. `actions/setup-node` writes the scope and the `GITHUB_TOKEN` into its
   be switched off.
 - **Runner:** all jobs run on `ubuntu-26.04`.
 - **Cache:** the Docker build uses the GitHub Actions cache (`type=gha`), which speeds up later builds considerably.
+  With `docker-cache: false` it neither reads nor writes it and builds from scratch every time. An existing cache stays
+  and is used again once you turn it back on. The npm cache is not affected.
